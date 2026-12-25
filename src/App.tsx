@@ -1,5 +1,6 @@
 import { useState } from "react";
 import type {GitHubUser} from "./types/github"; 
+import SearchBar from "./components/SearchBar";
 
 export default function App() {
   const [searchQuery, setSearchQuery] = useState("");
@@ -13,12 +14,12 @@ export default function App() {
               `https://api.github.com/users/${trimmedQuery}`);
             if (!response.ok) {
               if(response.status === 404){
-                console.log("No user with this name")
+                throw new Error("User not found");
               }
               else if(response.status === 403){
                 throw new Error("maximum rate limit")
               }
-              throw new Error("User not found");
+              
               
             }
             const userData = await response.json();
@@ -34,28 +35,8 @@ export default function App() {
 
   return (
     <div>
-    <form
-      onSubmit={(e: React.FormEvent<HTMLFormElement>) => {
-        e.preventDefault();
-        const trimmedQuery = searchQuery.trim();
-        if (!trimmedQuery) return;
-        setIsLoading(true);
-        setErrorMessage(null);
-          setSelectedUser(null);
-        fetchUserData(trimmedQuery);
-
-      }}
-    >
-      <input
-        value={searchQuery}
-        onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
-          setSearchQuery(e.target.value)
-        }
-      />
-      <button type="submit" disabled={isLoading}>
-        {isLoading ? "Searching..." : "Search"}
-      </button>
-    </form>
+      <SearchBar  searchQuery = {searchQuery} isLoading = {isLoading}  selectedUser = {selectedUser} errorMessage ={errorMessage} fetchUserData = {fetchUserData}
+/>
     {errorMessage? <div>{errorMessage}</div> :
     (
     selectedUser && (

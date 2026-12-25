@@ -20,3 +20,6 @@ export type GitHubUser = {
   bio:string;
   public_repos: number
 };
+export interface props {
+  
+}
