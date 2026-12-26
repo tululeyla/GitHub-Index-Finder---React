@@ -35,7 +35,7 @@ export default function App() {
 
   return (
     <div>
-      <SearchBar  searchQuery = {searchQuery} isLoading = {isLoading}  selectedUser = {selectedUser} errorMessage ={errorMessage} fetchUserData = {fetchUserData}
+      <SearchBar  searchQuery = {searchQuery} isLoading = {isLoading}   setIsLoading={setIsLoading} setErrorMessage = {setErrorMessage} setSelectedUser={setSelectedUser} setSearchQuery={setSearchQuery} fetchUserData = {fetchUserData}
 />
     {errorMessage? <div>{errorMessage}</div> :
     (

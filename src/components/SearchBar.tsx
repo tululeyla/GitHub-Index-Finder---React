@@ -2,17 +2,15 @@ import type { GitHubUser } from "../types/github";
 interface SearchBarProps {
   searchQuery:string;
   isLoading:boolean;
-  selectedUser:GitHubUser | null;
-  errorMessage:string | null;
-  setIsLoading:boolean;
-  setErrorMessage:string | null;
-  setSelectedUser: GitHubUser | null;
-  setSearchQuery: string;
-  fetchUserData: (params:string) =>{}[];
+  setIsLoading: (loading:boolean) =>void;
+  setErrorMessage:(error:string | null) =>void;
+  setSelectedUser: (user: GitHubUser | null) =>void;
+  setSearchQuery: (query:string) =>void;
+  fetchUserData: (params:string) =>void;
 }
 
 export default function SearchBar(
-    {searchQuery, isLoading, selectedUser, errorMessage,setIsLoading, setErrorMessage, setSelectedUser, setSearchQuery, fetchUserData }:SearchBarProps
+    {searchQuery, isLoading, setIsLoading, setErrorMessage, setSelectedUser, setSearchQuery, fetchUserData }:SearchBarProps
 ){
     
     return (
