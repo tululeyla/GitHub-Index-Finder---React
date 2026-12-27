@@ -32,10 +32,21 @@ export default function App() {
             setIsLoading(false);
           }
         }
-
+const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+        e.preventDefault();
+        const trimmedQuery = searchQuery.trim();
+        if (!trimmedQuery) return;
+        setIsLoading(true);
+        setErrorMessage(null);
+          setSelectedUser(null);
+        fetchUserData(trimmedQuery);
+}
+const handleChange = (e: React.ChangeEvent<HTMLInputElement>) =>
+setSearchQuery(e.target.value)
+      
   return (
     <div>
-      <SearchBar  searchQuery = {searchQuery} isLoading = {isLoading}   setIsLoading={setIsLoading} setErrorMessage = {setErrorMessage} setSelectedUser={setSelectedUser} setSearchQuery={setSearchQuery} fetchUserData = {fetchUserData}
+      <SearchBar  searchQuery = {searchQuery} isLoading = {isLoading}   handleSubmit = {handleSubmit} handleChange = {handleChange}
 />
     {errorMessage? <div>{errorMessage}</div> :
     (

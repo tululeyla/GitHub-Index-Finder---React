@@ -1,36 +1,22 @@
-import type { GitHubUser } from "../types/github";
+import type { ChangeEvent, FormEvent } from "react";
 interface SearchBarProps {
   searchQuery:string;
   isLoading:boolean;
-  setIsLoading: (loading:boolean) =>void;
-  setErrorMessage:(error:string | null) =>void;
-  setSelectedUser: (user: GitHubUser | null) =>void;
-  setSearchQuery: (query:string) =>void;
-  fetchUserData: (params:string) =>void;
+  handleSubmit:(e: FormEvent<HTMLFormElement>) =>void;
+  handleChange:(e: ChangeEvent<HTMLInputElement>) =>void;
 }
 
 export default function SearchBar(
-    {searchQuery, isLoading, setIsLoading, setErrorMessage, setSelectedUser, setSearchQuery, fetchUserData }:SearchBarProps
+    {searchQuery, isLoading, handleSubmit, handleChange}:SearchBarProps
 ){
     
     return (
         <form
-      onSubmit={(e: React.FormEvent<HTMLFormElement>) => {
-        e.preventDefault();
-        const trimmedQuery = searchQuery.trim();
-        if (!trimmedQuery) return;
-        setIsLoading(true);
-        setErrorMessage(null);
-          setSelectedUser(null);
-        fetchUserData(trimmedQuery);
-
-      }}
-    >
+      onSubmit={handleSubmit}
+      >
       <input
         value={searchQuery}
-        onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
-          setSearchQuery(e.target.value)
-        }
+        onChange={handleChange}
       />
       <button type="submit" disabled={isLoading}>
         {isLoading ? "Searching..." : "Search"}
