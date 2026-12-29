@@ -21,6 +21,9 @@ export default function App() {
         } else if (response.status === 403) {
           throw new Error("maximum rate limit");
         }
+        else{
+          throw new Error(`${response.status}`);
+        }
       }
 
       const userData = await response.json();
