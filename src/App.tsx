@@ -5,6 +5,7 @@ import type { GitHubUser, Repository } from "./types/github";
 import SearchBar from "./components/SearchBar";
 
 import UserCard from "./components/UserCard";
+import RepoList from "./components/RepoList";
 
 
 
