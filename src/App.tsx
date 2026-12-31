@@ -196,6 +196,9 @@ handleChange={handleChange}
 selectedUser && <UserCard user={selectedUser} />
 
 )}
+{repos &&
+<RepoList repos = {repos}/>
+}
 
 </div>
 
