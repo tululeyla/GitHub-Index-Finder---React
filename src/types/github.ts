@@ -17,14 +17,14 @@ export type GitHubUser = {
   received_events_url: string;
   type: string;
   site_admin: boolean;
-  bio:string;
-  public_repos: number
+  bio: string;
+  public_repos: number;
 };
 export interface Repository {
-  id:number;
-  name:string;
-  html_url:string;
-  description:string | null;
-  language:string | null;
-  stargazers_count:number;
+  id: number;
+  name: string;
+  html_url: string;
+  description: string | null;
+  language: string | null;
+  stargazers_count: number;
 }
